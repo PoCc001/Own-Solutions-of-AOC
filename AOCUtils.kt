@@ -431,3 +431,20 @@ fun intPow(b: Long, p: Long): Long {
         return pow
     }
 }
+
+fun <T>Collection<Collection<T>>.transpose() : List<List<T>> {
+    val l = mutableListOf<MutableList<T>>()
+    val t = this.map { it.reversed().toMutableList() }.toMutableList()
+    while (t.isNotEmpty()) {
+        val tl = mutableListOf<T>()
+        for (list in t) {
+            if (list.isNotEmpty()) {
+                tl += list.last()
+            }
+        }
+        l += tl
+        t.forEach { it.removeLast() }
+        t.removeAll { it.isEmpty() }
+    }
+    return l
+}
