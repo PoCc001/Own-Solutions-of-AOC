@@ -152,7 +152,7 @@ stringArray fileToStringArray(const char* name) {
         size_t rowSize = 0;
         for (i = 0; i < lines; i++) {
             rowSize = 0;
-            while (arr[gi] != '\n' && gi < byteSize) {
+            while (gi < byteSize && arr[gi] != '\n') {
                 rowSize++;
                 gi++;
             }
@@ -165,7 +165,7 @@ stringArray fileToStringArray(const char* name) {
         gi = 0;
         for (i = 0; i < lines; i++) {
             size_t col = 0;
-            while (arr[gi] != '\n' && gi < byteSize) {
+            while (gi < byteSize && arr[gi] != '\n') {
                 if (strArr.arr[i] == NULL) {
                     puts("Memory allocation failed!\nAbort!\n");
                     freeStringArray(&strArr);
